@@ -1,0 +1,2 @@
+INSERT INTO ingredient_regulation (inci_name, max_concentration, restricted, prohibited, conditions, product_types, regulation_ref)
+VALUES ('WATER', NULL, FALSE, FALSE, 'Universal solvent', 'All', NULL);

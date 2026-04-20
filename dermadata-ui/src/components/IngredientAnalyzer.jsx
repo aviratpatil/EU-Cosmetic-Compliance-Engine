@@ -77,9 +77,14 @@ export default function IngredientAnalyzer({ onAnalysisComplete }) {
     };
 
     const removeIngredient = (i) => setIngredients(ingredients.filter((_, idx) => idx !== i));
-    const addIngredient = () => setIngredients([...ingredients, { rawName: '', inciName: '', concentration: '', position: ingredients.length + 1, confidenceScore: 1.0 }]);
+    const addIngredient = () => setIngredients([...ingredients, { rawName: '', inciName: '', concentration: '', position: ingredients.length + 1 }]);
 
-    const getBarColor = (s) => s >= 0.9 ? 'from-emerald-400 to-cyan-400' : s >= 0.7 ? 'from-yellow-400 to-amber-400' : 'from-red-400 to-orange-400';
+    const getRiskLevel = (pos, total) => {
+        const ratio = pos / total;
+        if (ratio <= 0.3) return { label: 'HIGH', color: 'text-red-400 bg-red-500/15 border-red-500/25' };
+        if (ratio <= 0.6) return { label: 'MED', color: 'text-amber-400 bg-amber-500/15 border-amber-500/25' };
+        return { label: 'LOW', color: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/25' };
+    };
 
     return (
         <div className="space-y-7">
@@ -136,7 +141,7 @@ export default function IngredientAnalyzer({ onAnalysisComplete }) {
 
                         <div
                             {...getRootProps()}
-                            className={`flex-1 border-2 border-dashed rounded-xl flex items-center justify-center cursor-pointer transition-all min-h-[140px] mb-4
+                            className={`border-2 border-dashed rounded-xl flex items-center justify-center cursor-pointer transition-all h-[160px] mb-5
                 ${isDragActive ? 'border-emerald-500 bg-emerald-500/[0.05]' : 'border-white/[0.06] hover:border-emerald-500/30'}`}
                         >
                             <input {...getInputProps()} />
@@ -153,7 +158,7 @@ export default function IngredientAnalyzer({ onAnalysisComplete }) {
 
                         <button
                             {...getRootProps()}
-                            className="w-full py-4 rounded-xl bg-white/[0.04] border border-white/[0.05] text-neutral-400 font-bold text-sm tracking-widest hover:bg-white/[0.07] transition-all cursor-pointer flex items-center justify-center gap-3 mt-auto"
+                            className="w-full py-4 rounded-xl bg-white/[0.04] border border-white/[0.05] text-neutral-400 font-bold text-sm tracking-widest hover:bg-white/[0.07] transition-all cursor-pointer flex items-center justify-center gap-3"
                         >
                             <Camera className="w-4 h-4" /> SELECT IMAGE
                         </button>
@@ -169,13 +174,13 @@ export default function IngredientAnalyzer({ onAnalysisComplete }) {
                             value={rawText}
                             onChange={(e) => setRawText(e.target.value)}
                             placeholder={"Example: Aqua, Sodium Lauryl Sulfate, Cocamidopropyl Betaine, Glycerin, Methylparaben..."}
-                            className="flex-1 min-h-[140px] bg-black/30 border border-white/[0.04] rounded-xl p-4 text-sm text-neutral-200 placeholder-neutral-600 resize-none focus:outline-none focus:border-emerald-500/30 transition-all leading-relaxed mb-4"
+                            className="h-[160px] bg-black/30 border border-white/[0.04] rounded-xl p-4 text-sm text-neutral-200 placeholder-neutral-600 resize-none focus:outline-none focus:border-emerald-500/30 transition-all leading-relaxed mb-5"
                         />
 
                         <button
                             onClick={handleExtractFromText}
                             disabled={!rawText.trim() || extracting}
-                            className="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-sm tracking-[0.15em] uppercase hover:from-emerald-500 hover:to-teal-500 disabled:opacity-25 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center justify-center gap-3 shadow-lg shadow-emerald-500/10 mt-auto"
+                            className="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-sm tracking-[0.15em] uppercase hover:from-emerald-500 hover:to-teal-500 disabled:opacity-25 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center justify-center gap-3 shadow-lg shadow-emerald-500/10"
                         >
                             {extracting ? <Loader2 className="w-5 h-5 animate-spin" /> : <Sparkles className="w-5 h-5" />}
                             EXTRACT & NORMALIZE
@@ -214,7 +219,7 @@ export default function IngredientAnalyzer({ onAnalysisComplete }) {
                         <span>#</span>
                         <span>INCI Name</span>
                         <span>Conc. (%)</span>
-                        <span>Confidence</span>
+                        <span>Risk Level</span>
                         <span></span>
                     </div>
 
@@ -237,11 +242,10 @@ export default function IngredientAnalyzer({ onAnalysisComplete }) {
                                     step="0.01" min="0" max="100"
                                     className="bg-white/[0.03] border border-white/[0.04] rounded-lg px-2.5 py-1.5 text-[11px] text-neutral-300 focus:outline-none focus:border-emerald-500/30 w-full"
                                 />
-                                <div className="flex items-center gap-2">
-                                    <div className="flex-1 h-2 bg-white/[0.04] rounded-full overflow-hidden">
-                                        <div className={`h-full rounded-full bg-gradient-to-r ${getBarColor(ing.confidenceScore)} transition-all duration-700`} style={{ width: `${(ing.confidenceScore || 0) * 100}%` }} />
-                                    </div>
-                                    <span className="text-neutral-400 text-[11px] font-bold w-8 text-right">{((ing.confidenceScore || 0) * 100).toFixed(0)}%</span>
+                                <div className="flex items-center justify-center">
+                                    {(() => { const risk = getRiskLevel(index + 1, ingredients.length || 1); return (
+                                        <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold border ${risk.color}`}>{risk.label}</span>
+                                    ); })()}
                                 </div>
                                 <button onClick={() => removeIngredient(index)} className="p-1 rounded text-neutral-700 hover:text-red-400 hover:bg-red-500/10 transition-all cursor-pointer opacity-0 group-hover:opacity-100">
                                     <Trash2 className="w-3.5 h-3.5" />

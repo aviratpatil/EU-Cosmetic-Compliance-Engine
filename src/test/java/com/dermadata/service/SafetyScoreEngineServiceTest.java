@@ -34,6 +34,12 @@ class SafetyScoreEngineServiceTest {
     @Mock
     private CombinationRuleRepository combinationRepo;
 
+    @Mock
+    private WebIngredientLookupService lookupService;
+
+    @Mock
+    private BrandSignatureService brandService;
+
     private SafetyScoreEngineService engine;
 
     @BeforeEach
@@ -49,7 +55,7 @@ class SafetyScoreEngineServiceTest {
         ReflectionTestUtils.setField(cRule, "penaltyPoints", 5);
 
         ScoringRuleRegistry registry = new ScoringRuleRegistry(List.of(pRule, eRule), cRule);
-        engine = new SafetyScoreEngineService(regulationRepo, combinationRepo, registry);
+        engine = new SafetyScoreEngineService(regulationRepo, combinationRepo, registry, lookupService, brandService);
     }
 
     @Test

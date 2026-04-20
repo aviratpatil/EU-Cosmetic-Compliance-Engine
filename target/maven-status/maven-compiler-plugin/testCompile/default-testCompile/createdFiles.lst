@@ -1,1 +1,3 @@
 com\dermadata\service\SafetyScoreEngineServiceTest.class
+com\dermadata\service\ExtractionServiceTest.class
+com\dermadata\service\SafetyAnalysisIntegrationTest.class

@@ -1,22 +1,29 @@
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\config\WebConfig.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\controller\AnalysisController.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\controller\IngredientController.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\DermaDataApplication.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\dto\AnalysisReport.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\dto\AnalysisRequest.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\dto\CombinationWarning.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\dto\IngredientInput.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\dto\IngredientResult.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\entity\CombinationRule.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\entity\IngredientRegulation.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\repository\CombinationRuleRepository.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\repository\IngredientRegulationRepository.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\scoring\CombinationViolationRule.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\scoring\ExceededConcentrationRule.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\scoring\NotRegulatedScoringRule.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\scoring\ProhibitedScoringRule.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\scoring\ScoringRule.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\scoring\ScoringRuleRegistry.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\service\ExtractionService.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\service\LlmService.java
-E:\SpringBootChemicalProject\src\main\java\com\dermadata\service\SafetyScoreEngineService.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\config\DataInitializer.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\config\WebConfig.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\controller\AnalysisController.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\controller\IngredientController.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\controller\ReportHistoryController.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\DermaDataApplication.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\dto\AnalysisReport.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\dto\AnalysisRequest.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\dto\CombinationWarning.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\dto\IngredientInput.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\dto\IngredientResult.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\entity\CombinationRule.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\entity\IngredientRegulation.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\entity\SavedReport.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\repository\CombinationRuleRepository.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\repository\IngredientRegulationRepository.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\repository\SavedReportRepository.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\scoring\CombinationViolationRule.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\scoring\ExceededConcentrationRule.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\scoring\NotRegulatedScoringRule.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\scoring\ProhibitedScoringRule.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\scoring\RestrictedScoringRule.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\scoring\ScoringRule.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\scoring\ScoringRuleRegistry.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\service\BrandSignatureService.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\service\ExtractionService.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\service\LlmService.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\service\SafetyScoreEngineService.java
+C:\Users\Asus\New folder\SpringBootChemicalAnalyzer\src\main\java\com\dermadata\service\WebIngredientLookupService.java

@@ -1,0 +1,17 @@
+INSERT INTO ingredient_regulation (inci_name, max_concentration, restricted, prohibited, conditions, product_types, regulation_ref) VALUES
+    ('SODIUM LAURYL SULFATE', 1.0, TRUE, FALSE, 'Max 1% in leave-on products', 'Soap,Shampoo,Conditioner', 'Annex III/49'),
+    ('SODIUM LAURETH SULFATE', 3.0, FALSE, FALSE, 'Generally recognized as safe surfactant', 'Shampoo,Soap', NULL),
+    ('COCAMIDOPROPYL BETAINE', 5.0, FALSE, FALSE, 'Amphoteric surfactant, may cause sensitization', 'Shampoo,Soap', NULL),
+    ('SODIUM COCOYL ISETHIONATE', NULL, FALSE, FALSE, 'Mild surfactant', 'Soap,Shampoo', NULL);
+
+INSERT INTO ingredient_regulation (inci_name, max_concentration, restricted, prohibited, conditions, product_types, regulation_ref) VALUES
+    ('DISODIUM LAURETH SULFOSUCCINATE', NULL, FALSE, FALSE, 'Mild anionic surfactant', 'Shampoo', NULL),
+    ('COCAMIDE MEA', NULL, FALSE, FALSE, 'Non-ionic surfactant / foam booster; may contain DEA impurities', 'Shampoo,Soap', NULL),
+    ('SODIUM XYLENESULFONATE', NULL, FALSE, FALSE, 'Hydrotrope / solubilizer; no EU restriction', 'Shampoo,Soap', NULL),
+    ('COCO-BETAINE', 5.0, FALSE, FALSE, 'Amphoteric surfactant derived from coconut', 'Shampoo,Soap', NULL);
+
+INSERT INTO ingredient_regulation (inci_name, max_concentration, restricted, prohibited, conditions, product_types, regulation_ref) VALUES
+    ('METHYLPARABEN', 0.4, TRUE, FALSE, 'Max 0.4% as acid; total parabens max 0.8%', 'Soap,Shampoo,Conditioner', 'Annex V/12'),
+    ('PROPYLPARABEN', 0.14, TRUE, FALSE, 'Max 0.14% as acid; prohibited in leave-on for under 3', 'Soap,Shampoo,Conditioner', 'Annex V/12a'),
+    ('BUTYLPARABEN', 0.14, TRUE, FALSE, 'Max 0.14% as acid', 'Soap,Shampoo,Conditioner', 'Annex V/12a'),
+    ('PHENOXYETHANOL', 1.0, TRUE, FALSE, 'Max 1.0%', 'Soap,Shampoo,Conditioner', 'Annex V/29');

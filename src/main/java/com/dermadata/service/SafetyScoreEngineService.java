@@ -22,6 +22,8 @@ public class SafetyScoreEngineService {
     private final CombinationRuleRepository combinationRepo;
 
     private final com.dermadata.scoring.ScoringRuleRegistry scoringRegistry;
+    private final WebIngredientLookupService lookupService;
+    private final BrandSignatureService brandService;
 
     private static final int BASELINE_SCORE = 100;
     private static final int PROHIBITED_PENALTY = 20;
@@ -30,10 +32,14 @@ public class SafetyScoreEngineService {
 
     public SafetyScoreEngineService(IngredientRegulationRepository regulationRepo,
                                      CombinationRuleRepository combinationRepo,
-                                     com.dermadata.scoring.ScoringRuleRegistry scoringRegistry) {
+                                     com.dermadata.scoring.ScoringRuleRegistry scoringRegistry,
+                                     WebIngredientLookupService lookupService,
+                                     BrandSignatureService brandService) {
         this.regulationRepo = regulationRepo;
         this.combinationRepo = combinationRepo;
         this.scoringRegistry = scoringRegistry;
+        this.lookupService = lookupService;
+        this.brandService = brandService;
     }
 
     /**
@@ -48,6 +54,10 @@ public class SafetyScoreEngineService {
         int exceededCount = 0;
         int flaggedCount = 0;
         int notRegulatedCount = 0;
+
+        // ── Brand Detection ──
+        List<String> inciNames = ingredients.stream().map(IngredientInput::getInciName).collect(Collectors.toList());
+        String detectedBrand = brandService.detectBrand(inciNames);
 
         // ── Step 1: Check each ingredient against regulations ──
         for (IngredientInput input : ingredients) {
@@ -76,27 +86,28 @@ public class SafetyScoreEngineService {
                     flaggedCount++;
                 }
             } else {
-                // Ingredient not found in regulation DB → mark as not regulated
-                notRegulatedCount++;
-                flaggedCount++; // since unknown is not strictly safe
-                
-                IngredientResult nr = new IngredientResult();
-                nr.setInciName(input.getInciName());
-                nr.setDetectedConcentration(input.getConcentration());
-                nr.setEuMaxConcentration(null);
-                nr.setProhibited(false);
-                nr.setRestricted(false);
-                nr.setStatus("NOT_REGULATED");
-                nr.setRegulationRef(null);
-                nr.setConditions(null);
-                
-                // Apply scoring rules (Strategy Pattern)
-                int penalty = applyScoringRules(nr);
-                nr.setPenaltyPoints(penalty);
-                nr.setAliases(input.getAliases());
+                // Not in DB → Internet lookup (always returns a result now)
+                IngredientResult webResult = lookupService.lookupIngredient(input.getInciName(), input.getConcentration());
+
+                int penalty = applyScoringRules(webResult);
+                webResult.setPenaltyPoints(penalty);
+                webResult.setAliases(input.getAliases());
                 score -= penalty;
+                results.add(webResult);
+
+                if ("PROHIBITED".equals(webResult.getStatus())) {
+                    prohibitedCount++;
+                    flaggedCount++;
+                } else if ("EXCEEDED".equals(webResult.getStatus())) {
+                    exceededCount++;
+                    flaggedCount++;
+                } else if ("RESTRICTED".equals(webResult.getStatus()) || "NOT_REGULATED".equals(webResult.getStatus())) {
+                    flaggedCount++;
+                }
                 
-                results.add(nr);
+                if ("NOT_REGULATED".equals(webResult.getStatus())) {
+                    notRegulatedCount++;
+                }
             }
         }
 
@@ -181,7 +192,55 @@ public class SafetyScoreEngineService {
         report.setNotRegulatedCount(notRegulatedCount);
         report.setHardCapApplied(hardCapApplied);
         report.setOverrideReason(overrideReason);
+        report.setPredictedBrand(detectedBrand);
+        report.setScoreExplanation(buildScoreExplanation(score, prohibitedCount, exceededCount, warnings.size(), notRegulatedCount, results, hardCapApplied));
         return report;
+    }
+
+
+
+    private boolean hasAll(Set<String> ingredients, String... keys) {
+        for (String k : keys) {
+            if (!ingredients.contains(k.toLowerCase())) return false;
+        }
+        return true;
+    }
+
+    private boolean hasAny(Set<String> ingredients, String... keys) {
+        for (String k : keys) {
+            if (ingredients.contains(k.toLowerCase())) return true;
+        }
+        return false;
+    }
+
+    private String buildScoreExplanation(int finalScore, int prohibited, int exceeded, int combinations,
+                                          int notRegulated, List<IngredientResult> results, boolean hardCap) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Score starts at 100/100 (baseline). Deductions are applied as follows:\n");
+
+        int totalDeducted = 0;
+        for (IngredientResult r : results) {
+            if (r.getPenaltyPoints() > 0) {
+                sb.append(String.format("  • %s (%s): -%d pts\n", r.getInciName(), r.getStatus(), r.getPenaltyPoints()));
+                totalDeducted += r.getPenaltyPoints();
+            }
+        }
+
+        if (combinations > 0) {
+            int comboDeduction = combinations * 5;
+            sb.append(String.format("  • %d combination violation(s): -%d pts total\n", combinations, comboDeduction));
+            totalDeducted += comboDeduction;
+        }
+
+        sb.append(String.format("Total deductions: -%d pts\n", totalDeducted));
+        sb.append(String.format("Score after deductions: %d\n", 100 - totalDeducted));
+
+        if (hardCap) {
+            sb.append(String.format("⚠ Hard cap applied: Score overridden to %d because %d prohibited substance(s) detected.\n", finalScore, prohibited));
+        }
+
+        sb.append(String.format("\nFinal Safety Score: %d/100", finalScore));
+        return sb.toString();
     }
     
     private int applyScoringRules(IngredientResult result) {
@@ -218,6 +277,11 @@ public class SafetyScoreEngineService {
         r.setStatus(status);
         r.setRegulationRef(reg.getRegulationRef());
         r.setConditions(reg.getConditions());
+        r.setAdvantages(reg.getAdvantages());
+        r.setSafeAlternatives(reg.getSafeAlternatives());
+        r.setSideEffects(reg.getSideEffects());
+        r.setShampooLimit(reg.getMaxLimitShampoo());
+        r.setSoapLimit(reg.getMaxLimitSoap());
         // Penalty is set later by the strategy rules
         r.setPenaltyPoints(0);
         return r;

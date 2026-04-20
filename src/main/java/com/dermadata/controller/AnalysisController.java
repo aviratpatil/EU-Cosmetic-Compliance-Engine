@@ -13,7 +13,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1")
-@CrossOrigin(origins = {"http://localhost:5173", "http://localhost:3000"})
 public class AnalysisController {
 
     private static final Logger log = LoggerFactory.getLogger(AnalysisController.class);
@@ -63,6 +62,8 @@ public class AnalysisController {
 
     @PostMapping("/extract")
     public ResponseEntity<List<IngredientInput>> extractIngredients(@RequestBody AnalysisRequest request) {
+        log.info("Received extraction request: rawText length={}",
+                request.getRawText() != null ? request.getRawText().length() : "null");
         List<IngredientInput> extracted;
 
         if (request.getRawText() != null && !request.getRawText().isBlank()) {

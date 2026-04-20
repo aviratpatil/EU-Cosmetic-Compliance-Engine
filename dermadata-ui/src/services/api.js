@@ -9,6 +9,19 @@ const api = axios.create({
     },
 });
 
+api.interceptors.response.use(
+    response => response,
+    error => {
+        console.error('API Error:', {
+            status: error.response?.status,
+            data: error.response?.data,
+            message: error.message,
+            url: error.config?.url
+        });
+        return Promise.reject(error);
+    }
+);
+
 export const analyzeIngredients = async (request) => {
     const response = await api.post('/analyze', request);
     return response.data;
@@ -37,6 +50,20 @@ export const getProhibitedIngredients = async () => {
 export const healthCheck = async () => {
     const response = await api.get('/health');
     return response.data;
+};
+
+export const saveReport = async (reportData) => {
+    const response = await api.post('/reports/save', reportData);
+    return response.data;
+};
+
+export const getReportHistory = async () => {
+    const response = await api.get('/reports/history');
+    return response.data;
+};
+
+export const deleteReport = async (id) => {
+    await api.delete(`/reports/${id}`);
 };
 
 export default api;

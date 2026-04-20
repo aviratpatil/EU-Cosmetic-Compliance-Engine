@@ -20,6 +20,8 @@ public class AnalysisReport {
     private Integer duplicatesRemoved;
     private Boolean hardCapApplied;
     private String overrideReason;
+    private String predictedBrand;
+    private String scoreExplanation;
 
     public AnalysisReport() {}
 
@@ -78,4 +80,10 @@ public class AnalysisReport {
     
     public String getOverrideReason() { return overrideReason; }
     public void setOverrideReason(String overrideReason) { this.overrideReason = overrideReason; }
+
+    public String getPredictedBrand() { return predictedBrand; }
+    public void setPredictedBrand(String predictedBrand) { this.predictedBrand = predictedBrand; }
+
+    public String getScoreExplanation() { return scoreExplanation; }
+    public void setScoreExplanation(String scoreExplanation) { this.scoreExplanation = scoreExplanation; }
 }
